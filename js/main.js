@@ -293,7 +293,152 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. ANNO CORRENTE FOOTER
+     8. PANNELLO DINAMICO PRIMA & DOPO (Touch Drag & Mouse 60fps)
+     ------------------------------------------------------------------------ */
+  function initBeforeAfterSlider() {
+    const slider = document.getElementById('ba-slider');
+    const rangeInput = document.getElementById('ba-range');
+    if (!slider) return;
+
+    const pillBefore = slider.querySelector('.ba-pill-before');
+    const pillAfter = slider.querySelector('.ba-pill-after');
+    let isPointerDown = false;
+    let userInteracted = false;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchDirectionLocked = null; // 'h' | 'v' | null
+
+    const setPosition = (percent) => {
+      const clamped = Math.max(2, Math.min(98, percent));
+      slider.style.setProperty('--pos', `${clamped.toFixed(2)}%`);
+      if (rangeInput) {
+        rangeInput.value = String(Math.round(clamped));
+      }
+      if (pillBefore) {
+        pillBefore.style.opacity = clamped < 16 ? '0' : '1';
+      }
+      if (pillAfter) {
+        pillAfter.style.opacity = clamped > 84 ? '0' : '1';
+      }
+    };
+
+    const updateFromClientX = (clientX) => {
+      const rect = slider.getBoundingClientRect();
+      if (!rect.width) return;
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      setPosition(pct);
+    };
+
+    // Mouse / Desktop drag
+    slider.addEventListener('mousedown', (e) => {
+      userInteracted = true;
+      isPointerDown = true;
+      slider.classList.add('is-dragging');
+      updateFromClientX(e.clientX);
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isPointerDown) return;
+      updateFromClientX(e.clientX);
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      slider.classList.remove('is-dragging');
+    });
+
+    // Touch fluido su Smartphone (con riconoscimento direzione orizzontale vs scroll verticale)
+    slider.addEventListener(
+      'touchstart',
+      (e) => {
+        if (!e.touches.length) return;
+        userInteracted = true;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchDirectionLocked = null;
+        slider.classList.add('is-dragging');
+        updateFromClientX(touchStartX);
+      },
+      { passive: true }
+    );
+
+    slider.addEventListener(
+      'touchmove',
+      (e) => {
+        if (!e.touches.length) return;
+        const x = e.touches[0].clientX;
+        const y = e.touches[0].clientY;
+
+        if (!touchDirectionLocked) {
+          const dx = Math.abs(x - touchStartX);
+          const dy = Math.abs(y - touchStartY);
+          if (dx > 5 || dy > 5) {
+            touchDirectionLocked = dx >= dy ? 'h' : 'v';
+          }
+        }
+
+        if (touchDirectionLocked === 'h') {
+          if (e.cancelable) e.preventDefault();
+          updateFromClientX(x);
+        }
+      },
+      { passive: false }
+    );
+
+    const endTouch = () => {
+      touchDirectionLocked = null;
+      slider.classList.remove('is-dragging');
+    };
+
+    slider.addEventListener('touchend', endTouch, { passive: true });
+    slider.addEventListener('touchcancel', endTouch, { passive: true });
+
+    // Supporto tastiera tramite input range
+    if (rangeInput) {
+      rangeInput.addEventListener('input', () => {
+        userInteracted = true;
+        setPosition( parseFloat(rangeInput.value) );
+      });
+    }
+
+    // Micro-invito visivo automatico quando entra nello schermo la prima volta
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced && 'IntersectionObserver' in window) {
+      const hintObs = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            obs.unobserve(slider);
+            if (userInteracted) return;
+
+            const duration = 1150;
+            const start = performance.now();
+            const animateHint = (now) => {
+              if (userInteracted) return;
+              const t = Math.min(1, (now - start) / duration);
+              // Oscillazione morbida 50% -> 34% -> 64% -> 50%
+              const offset = Math.sin(t * Math.PI * 2) * 15 * (1 - t * 0.35);
+              setPosition(50 - offset);
+              if (t < 1) {
+                requestAnimationFrame(animateHint);
+              } else {
+                setPosition(50);
+              }
+            };
+            setTimeout(() => {
+              if (!userInteracted) requestAnimationFrame(animateHint);
+            }, 320);
+          });
+        },
+        { threshold: 0.55 }
+      );
+      hintObs.observe(slider);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     9. ANNO CORRENTE FOOTER
      ------------------------------------------------------------------------ */
   function initYear() {
     const yearEl = document.getElementById('current-year');
@@ -308,6 +453,7 @@
     initRealMediaSlots();
     initScrollReveal();
     initServiceTabs();
+    initBeforeAfterSlider();
     initWhatsAppComposer();
     initLiveSalonHours();
     initYear();

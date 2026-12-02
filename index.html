@@ -21,7 +21,7 @@
     property="og:description"
     content="Il taglio e il colore che ti somigliano da sempre. Diagnosi della fibra capillare, protocolli Kérastase Paris e L'Oréal Professionnel in Via Ferruccio Lamborghini 118, Modena."
   />
-  <meta property="og:image" content="/images/salone-interno.jpg" />
+  <meta property="og:image" content="https://cambio-look-parrucchieri.vercel.app/images/salone-interno.jpg" />
 
   <!-- Google Fonts: Cormorant Garamond (Serif Editoriale) + Plus Jakarta Sans (Sans Geometrico Pulito) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,9 +46,9 @@
       "jobTitle": "Titolare & Hair Designer"
     },
     "image": [
-      "/images/salone-interno.jpg",
-      "/images/francesca-consulenza.jpg",
-      "/images/look-schiaritura-1.jpg"
+      "https://cambio-look-parrucchieri.vercel.app/images/salone-interno.jpg",
+      "https://cambio-look-parrucchieri.vercel.app/images/francesca-consulenza.jpg",
+      "https://cambio-look-parrucchieri.vercel.app/images/look-schiaritura-1.jpg"
     ],
     "telephone": "+39059242771",
     "address": {
@@ -223,19 +223,14 @@
             oppure attivare un video loop muto reale di 6-8 secondi in `/images/hero-salone-loop.mp4`.
             Evitare pose artificiali da catalogo: privilegiare spontaneità e matericità del capello vero.
           -->
-          <figure class="media-slot ratio-4-5 shape-arch-right hero-main-frame" data-slot-label="01 / HERO REALE" data-ratio="4:5 VERTICALE">
+          <figure class="media-slot ratio-4-5 shape-arch-right hero-main-frame">
             <img
-              src="/images/hero-colore-sartoriale.jpg"
+              src="images/hero-colore-sartoriale.jpg"
               alt="Risultato reale di schiaritura sartoriale e piega morbida eseguito da Francesca Augieri presso Cambio Look Parrucchieri Modena"
               width="800"
               height="1000"
               fetchpriority="high"
             />
-            <div class="slot-art-direction" aria-hidden="true">
-              <span class="slot-code">SLOT REALE 01 &bull; 4:5</span>
-              <p class="slot-file">/images/hero-colore-sartoriale.jpg</p>
-              <p class="slot-desc">Scatto verticale a luce naturale di una schiaritura o riflessatura reale eseguita da Francesca, oppure loop video breve della lucentezza post-rituale Kérastase.</p>
-            </div>
           </figure>
 
           <aside class="hero-floating-note" aria-label="Nota d'atelier">
@@ -413,37 +408,26 @@
           -->
           <figure class="media-slot ratio-4-5 shape-arch-left method-primary-photo">
             <img
-              src="/images/francesca-consulenza.jpg"
+              src="images/francesca-consulenza.jpg"
               alt="Francesca Augieri durante una consulenza personalizzata allo specchio nel salone Cambio Look a Modena"
               width="760"
               height="950"
               loading="lazy"
             />
-            <div class="slot-art-direction" aria-hidden="true">
-              <span class="slot-code">SLOT REALE 02 &bull; 4:5</span>
-              <p class="slot-file">/images/francesca-consulenza.jpg</p>
-              <p class="slot-desc">Ritratto ambientato di Francesca Augieri in fase di ascolto e consulenza allo specchio con una cliente reale in salone.</p>
-            </div>
           </figure>
 
           <!--
-            FOTO REALE DETTAGLIO FIALE FUSIO-DOSE / GESTUALITÀ (Aspect-ratio 3:2 o 4:3):
-            Inserire in `/images/dettaglio-rituale-fusiodose.jpg` un dettaglio ravvicinato delle fiale Concentré + Booster
-            Fusio-Dose Kérastase o delle mani durante la preparazione del rituale in area lavaggio.
+            FOTO REALE DETTAGLIO FIALE FUSIO-DOSE / GESTUALITÀ (Aspect-ratio 4:3):
+            Percorso: `images/dettaglio-rituale-fusiodose.jpg`
           -->
           <figure class="media-slot ratio-4-3 shape-soft method-secondary-photo">
             <img
-              src="/images/dettaglio-rituale-fusiodose.jpg"
+              src="images/dettaglio-rituale-fusiodose.jpg"
               alt="Preparazione su misura delle fiale Kérastase Fusio-Dose in salone"
               width="520"
               height="390"
               loading="lazy"
             />
-            <div class="slot-art-direction" aria-hidden="true">
-              <span class="slot-code">SLOT REALE 03 &bull; DETTAGLIO</span>
-              <p class="slot-file">/images/dettaglio-rituale-fusiodose.jpg</p>
-              <p class="slot-desc">Dettaglio materico delle fiale Kérastase Fusio-Dose o della postazione tecnica nel salone.</p>
-            </div>
           </figure>
         </div>
 
@@ -808,29 +792,120 @@
           </p>
         </div>
 
+        <!-- ===============================================================
+             PANNELLO INTERATTIVO PRIMA & DOPO (Scorri con il dito)
+             =============================================================== -->
+        <div class="ba-showcase reveal">
+          <div class="ba-slider-column">
+            <div
+              class="ba-slider shape-arch-right"
+              id="ba-slider"
+              style="--pos: 50%"
+              aria-label="Confronto interattivo Prima e Dopo il trattamento colore e ricostruzione"
+            >
+              <!-- Immagine DOPO (sfondo pieno) -->
+              <img
+                src="images/dopo-colore.jpg"
+                alt="Dopo: schiaritura sabbia fredda sfumata alla radice e fibra ricostruita con Kérastase Fusio-Dose"
+                class="ba-img ba-after"
+                width="821"
+                height="1100"
+                draggable="false"
+              />
+
+              <!-- Immagine PRIMA (ritagliata dinamicamente con clip-path) -->
+              <div class="ba-before-layer" aria-hidden="true">
+                <img
+                  src="images/prima-colore.jpg"
+                  alt="Prima: ricrescita naturale di tre mesi, lunghezze ossidate e punte disidratate"
+                  class="ba-img ba-before"
+                  width="821"
+                  height="1100"
+                  draggable="false"
+                />
+              </div>
+
+              <!-- Badge contestuali -->
+              <span class="ba-pill ba-pill-before">Prima</span>
+              <span class="ba-pill ba-pill-after">Dopo</span>
+
+              <!-- Linea divisoria 1px + cursore tattile -->
+              <div class="ba-divider" aria-hidden="true">
+                <div class="ba-handle">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 3 12 9 6"></polyline>
+                    <polyline points="15 6 21 12 15 18"></polyline>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Input range nativo per accessibilità tastiera & screen reader -->
+              <input
+                type="range"
+                class="ba-range-input"
+                id="ba-range"
+                min="2"
+                max="98"
+                value="50"
+                aria-label="Scorri a sinistra o a destra per confrontare il Prima e il Dopo"
+              />
+            </div>
+
+            <p class="ba-gesture-hint">
+              <span class="ba-hint-dot" aria-hidden="true"></span>
+              <span>Trascina il cursore con il dito per vedere il recupero reale della fibra</span>
+            </p>
+          </div>
+
+          <div class="ba-case-notes">
+            <p class="eyebrow">Caso Studio in Salone &bull; Prima &amp; Dopo</p>
+            <h3 class="ba-case-title">
+              Correzione del tono ossidato e <em>ricostruzione dello stelo.</em>
+            </h3>
+            <p class="ba-case-desc">
+              Quando un capello arriva svuotato e ingiallito da precedenti servizi chimici, forzare nuove decolorazioni aggressive significherebbe spezzarlo. Qui abbiamo lavorato per sottrazione e cura.
+            </p>
+
+            <dl class="ba-specs">
+              <div class="ba-spec-row">
+                <dt>Situazione iniziale</dt>
+                <dd>Ricrescita di 3 mesi, lunghezze virate al giallo caldo e punte secche e porose.</dd>
+              </div>
+              <div class="ba-spec-row">
+                <dt>Protocollo eseguito</dt>
+                <dd>Micro-velature selettive, bagno di luce acido <strong>L’Oréal Professionnel</strong> e fiala molecolare espressa <strong>Kérastase Fusio-Dose</strong>.</dd>
+              </div>
+              <div class="ba-spec-row">
+                <dt>Risultato ottenuto</dt>
+                <dd>Sfumatura sabbia fredda fusa con la base naturale, cuticole sigillate e morbidezza immediata.</dd>
+              </div>
+            </dl>
+
+            <a
+              href="https://wa.me/393200745611?text=Buongiorno%20Francesca%2C%20ho%20visto%20il%20Prima%20e%20Dopo%20sul%20sito%20e%20vorrei%20valutare%20una%20consulenza%20colore%20e%20ricostruzione."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-editorial"
+            >
+              <span>Richiedi una diagnosi per il tuo colore</span>
+              <span class="arrow-glyph" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
         <!-- Lookbook Swipeable su Mobile / Griglia Asimmetrica Sfalsata su Desktop -->
         <div class="lookbook-carousel-wrapper">
           <div class="lookbook-grid swipe-carousel" role="region" aria-label="Galleria lavori reali del salone">
             <!-- CARD 1: Look Schiaritura 4:5 -->
             <article class="look-item look-item-tall reveal">
-              <!--
-                FOTO REALE LOOK 1 (Aspect-ratio 4:5 verticale):
-                Inserire in `/images/look-schiaritura-1.jpg` la fotografia reale di una schiaritura sfumata
-                su base castana o biondo sabbia eseguita da Francesca, ripresa di spalle o di tre quarti con luce naturale.
-              -->
               <figure class="media-slot ratio-4-5 shape-soft">
                 <img
-                  src="/images/look-schiaritura-1.jpg"
+                  src="images/look-schiaritura-1.jpg"
                   alt="Schiaritura naturale sfumata e trattamento Kérastase Fusio-Dose eseguita da Francesca Augieri"
-                  width="680"
-                  height="850"
+                  width="746"
+                  height="1000"
                   loading="lazy"
                 />
-                <div class="slot-art-direction" aria-hidden="true">
-                  <span class="slot-code">LOOKBOOK 01 &bull; 4:5</span>
-                  <p class="slot-file">/images/look-schiaritura-1.jpg</p>
-                  <p class="slot-desc">Risultato reale di schiaritura sfumata naturale su lunghezze sane e luminose.</p>
-                </div>
               </figure>
               <div class="look-caption">
                 <span class="look-index">01</span>
@@ -841,124 +916,83 @@
               </div>
             </article>
 
-            <!-- CARD 2: Before/After Trasformazione 4:5 -->
+            <!-- CARD 2: Taglio Sartoriale & Volume 4:5 -->
             <article class="look-item look-item-offset reveal" style="--delay: 90ms">
-              <!--
-                FOTO REALE PRIMA / DOPO (Aspect-ratio 4:5 verticale):
-                Inserire in `/images/look-prima-dopo-colore.jpg` un dittico reale Prima/Dopo (o scatto post-correzione colore)
-                realizzato nello stesso punto luce del salone, che mostri il recupero di tono e idratazione su un capello spento o ingiallito.
-              -->
-              <figure class="media-slot ratio-4-5 shape-arch-right">
-                <span class="corner-pill">Prima / Dopo Reale</span>
+              <figure class="media-slot ratio-4-5 shape-soft">
                 <img
-                  src="/images/look-prima-dopo-colore.jpg"
-                  alt="Confronto reale prima e dopo correzione colore e ricostruzione fibra presso Cambio Look Modena"
-                  width="680"
-                  height="850"
+                  src="images/look-taglio-sartoriale-2.jpg"
+                  alt="Taglio bob sartoriale a forbice e piega morbida realizzato a Modena da Francesca Augieri"
+                  width="746"
+                  height="1000"
                   loading="lazy"
                 />
-                <div class="slot-art-direction" aria-hidden="true">
-                  <span class="slot-code">PRIMA / DOPO &bull; 4:5</span>
-                  <p class="slot-file">/images/look-prima-dopo-colore.jpg</p>
-                  <p class="slot-desc">Confronto reale Prima / Dopo di una correzione colore + ricostruzione profonda eseguita in salone.</p>
-                </div>
               </figure>
               <div class="look-caption">
                 <span class="look-index">02</span>
                 <div>
-                  <h3>Correzione riflesso + Gloss acido L’Oréal Professionnel</h3>
-                  <p>Neutralizzazione dei toni caldi ossidati e recupero immediato della morbidezza sullo stelo.</p>
+                  <h3>Taglio bob pieno a forbice + Gloss</h3>
+                  <p>Perimetro calibrato al millimetro per dare corpo e tenuta naturale anche a casa.</p>
                 </div>
               </div>
             </article>
 
-            <!-- CARD 3: Taglio Sartoriale & Volume 4:5 -->
+            <!-- CARD 3: Riflessatura Ramata / Nocciola Calda 4:5 -->
             <article class="look-item reveal" style="--delay: 160ms">
-              <!--
-                FOTO REALE LOOK 3 (Aspect-ratio 4:5 verticale):
-                Inserire in `/images/look-taglio-sartoriale-2.jpg` uno scatto reale di un taglio medio/corto (es. clavicut o bob pieno)
-                eseguito a forbice da Francesca, che evidenzi la pulizia del perimetro e il movimento naturale.
-              -->
               <figure class="media-slot ratio-4-5 shape-soft">
                 <img
-                  src="/images/look-taglio-sartoriale-2.jpg"
-                  alt="Taglio bob sartoriale a forbice e piega morbida realizzato a Modena da Francesca Augieri"
-                  width="680"
-                  height="850"
+                  src="images/look-riflessatura-ramata-3.jpg"
+                  alt="Riflessatura multidimensionale nocciola ramata e cura della fibra capillare da Cambio Look Parrucchieri"
+                  width="746"
+                  height="1000"
                   loading="lazy"
                 />
-                <div class="slot-art-direction" aria-hidden="true">
-                  <span class="slot-code">LOOKBOOK 03 &bull; 4:5</span>
-                  <p class="slot-file">/images/look-taglio-sartoriale-2.jpg</p>
-                  <p class="slot-desc">Dettaglio reale di un taglio medio o bob pieno lavorato a forbice con piega naturale.</p>
-                </div>
               </figure>
               <div class="look-caption">
                 <span class="look-index">03</span>
                 <div>
-                  <h3>Taglio medio a forbice + Piega morbida</h3>
-                  <p>Perimetro pieno studiato per dare corpo ai capelli fini anche con asciugatura libera.</p>
+                  <h3>Riflessatura nocciola calda + Bagno d’idratazione</h3>
+                  <p>Tridimensionalità luminosa a pH acido rispettosa della cute e delle lunghezze.</p>
                 </div>
               </div>
             </article>
 
-            <!-- CARD 4: Riflessatura Ramata / Castano Caldo + Grooming Uomo 4:5 -->
+            <!-- CARD 4: Taglio Uomo & Protocollo Genesis Homme 4:5 -->
             <article class="look-item look-item-offset reveal" style="--delay: 220ms">
-              <!--
-                FOTO REALE LOOK 4 (Aspect-ratio 4:5 verticale):
-                Inserire in `/images/look-riflessatura-ramata-3.jpg` uno scatto reale di un castano multidimensional / ramato caldo
-                oppure di un taglio maschile curato con trattamento Genesis Homme eseguito in salone.
-              -->
               <figure class="media-slot ratio-4-5 shape-soft">
                 <img
-                  src="/images/look-riflessatura-ramata-3.jpg"
-                  alt="Riflessatura multidimensionale luminosa e cura della fibra capillare da Cambio Look Parrucchieri"
-                  width="680"
-                  height="850"
+                  src="images/look-uomo-genesis-4.jpg"
+                  alt="Taglio maschile sartoriale a forbice e rituale rinforzante Kérastase Genesis Homme"
+                  width="746"
+                  height="1000"
                   loading="lazy"
                 />
-                <div class="slot-art-direction" aria-hidden="true">
-                  <span class="slot-code">LOOKBOOK 04 &bull; 4:5</span>
-                  <p class="slot-file">/images/look-riflessatura-ramata-3.jpg</p>
-                  <p class="slot-desc">Scatto reale di una riflessatura castano/ramata lucida o look maschile Genesis Homme.</p>
-                </div>
               </figure>
               <div class="look-caption">
                 <span class="look-index">04</span>
                 <div>
-                  <h3>Riflessatura nocciola calda + Bagno d’idratazione</h3>
-                  <p>Copertura delicata e tridimensionale con brillantezza naturale alla luce diretta.</p>
+                  <h3>Taglio Uomo a forbice + Genesis Homme</h3>
+                  <p>Pulizia naturale dei volumi e trattamento densificante specifico per fibra maschile.</p>
                 </div>
               </div>
             </article>
           </div>
 
           <div class="swipe-hint mobile-only" aria-hidden="true">
-            <span>Scorri i lavori reali</span>
+            <span>Scorri il lookbook</span>
             <span class="swipe-line"></span>
           </div>
         </div>
 
         <!-- SCATTO PANORAMICO 16:9 DELL'ATELIER IN VIA FERRUCCIO LAMBORGHINI 118 -->
         <div class="salon-panorama-block reveal">
-          <!--
-            FOTO REALE AMBIENTE SALONE (Aspect-ratio 16:9 orizzontale):
-            Inserire in `/images/salone-interno.jpg` uno scatto grandangolare pulito e luminoso dell'interno reale
-            di Cambio Look Parrucchieri in Via Ferruccio Lamborghini 118, Modena (postazioni specchio, espositori Kérastase / L'Oréal, area lavaggio).
-          -->
           <figure class="media-slot ratio-16-9 shape-soft">
             <img
-              src="/images/salone-interno.jpg"
+              src="images/salone-interno.jpg"
               alt="Interno del salone Cambio Look Parrucchieri in Via Ferruccio Lamborghini 118 a Modena"
-              width="1280"
-              height="720"
+              width="1600"
+              height="893"
               loading="lazy"
             />
-            <div class="slot-art-direction" aria-hidden="true">
-              <span class="slot-code">ATELIER MODENA &bull; 16:9 PANORAMICA</span>
-              <p class="slot-file">/images/salone-interno.jpg</p>
-              <p class="slot-desc">Fotografia orizzontale reale degli ambienti interni del salone in Via Ferruccio Lamborghini 118, Modena (specchiere, luce naturale ed esposizione Kérastase).</p>
-            </div>
           </figure>
           <div class="panorama-caption">
             <p><strong>L’ambiente di Via Ferruccio Lamborghini 118</strong> &mdash; Uno spazio raccolto, luminoso e lontano dalla fretta del centro, con parcheggio comodo proprio di fronte al salone.</p>
